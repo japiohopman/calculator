@@ -3,94 +3,47 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Calculator Pro+</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=20260212a" />
-    <script src="script.js?v=20260212a" defer></script>
+    <title>D&D Dice Roller</title>
+    <link rel="stylesheet" href="styles.css?v=20260213c" />
+    <script src="script.js?v=20260213c" defer></script>
   </head>
   <body>
-    <main class="app-shell">
-      <section class="calculator-card" aria-label="Rekenmachine">
-        <header class="card-header">
-          <p class="kicker">Calculator Pro+</p>
-          <h1>Functioneel, snel en compleet.</h1>
-          <p class="hint">Toetsenbord: 0-9, + - * /, Enter, Backspace, Esc</p>
-        </header>
+    <main class="app">
+      <h1>🎲 D&D Dice Roller</h1>
+      <p class="subtitle">Kies je dobbelsteen, aantal en rol met knop, schudden of handomdraai.</p>
 
-        <div class="toolbar">
-          <label>
-            Precision
-            <select id="precision-select">
-              <option value="2">2</option>
-              <option value="4" selected>4</option>
-              <option value="8">8</option>
-            </select>
-          </label>
-          <button id="locale-toggle" class="ghost" type="button">Locale: NL</button>
-          <button id="theme-toggle" class="ghost" type="button">Dark mode</button>
+      <section class="controls" aria-label="Dobbelsteen instellingen">
+        <div class="dice-picker" role="radiogroup" aria-label="Kies dobbelsteen">
+          <button type="button" class="die-option active" data-die="4" aria-pressed="true">d4</button>
+          <button type="button" class="die-option" data-die="6" aria-pressed="false">d6</button>
+          <button type="button" class="die-option" data-die="8" aria-pressed="false">d8</button>
+          <button type="button" class="die-option" data-die="10" aria-pressed="false">d10</button>
+          <button type="button" class="die-option" data-die="12" aria-pressed="false">d12</button>
+          <button type="button" class="die-option" data-die="20" aria-pressed="false">d20</button>
+          <button type="button" class="die-option" data-die="100" aria-pressed="false">d100</button>
         </div>
 
-        <div class="calculator-layout">
-          <section class="main-calc">
-            <div class="output" aria-live="polite">
-              <div data-expression class="previous-operand"></div>
-              <div data-current-operand class="current-operand">0</div>
-            </div>
-
-            <div class="calculator-grid">
-              <button data-memory="clear" class="action" type="button">MC</button>
-              <button data-memory="recall" class="action" type="button">MR</button>
-              <button data-memory="add" class="action" type="button">M+</button>
-              <button data-memory="subtract" class="action" type="button">M-</button>
-
-              <button data-all-clear class="action" type="button">AC</button>
-              <button data-delete class="action" type="button">DEL</button>
-              <button data-token="(" class="operator" type="button">(</button>
-              <button data-token=")" class="operator" type="button">)</button>
-
-              <button data-func="sin" type="button">sin</button>
-              <button data-func="cos" type="button">cos</button>
-              <button data-func="tan" type="button">tan</button>
-              <button data-func="sqrt" type="button">√</button>
-
-              <button data-number="7" type="button">7</button>
-              <button data-number="8" type="button">8</button>
-              <button data-number="9" type="button">9</button>
-              <button data-operator="/" class="operator" type="button">÷</button>
-
-              <button data-number="4" type="button">4</button>
-              <button data-number="5" type="button">5</button>
-              <button data-number="6" type="button">6</button>
-              <button data-operator="*" class="operator" type="button">×</button>
-
-              <button data-number="1" type="button">1</button>
-              <button data-number="2" type="button">2</button>
-              <button data-number="3" type="button">3</button>
-              <button data-operator="-" class="operator" type="button">-</button>
-
-              <button data-number="0" type="button">0</button>
-              <button data-decimal type="button">,</button>
-              <button data-operator="^" class="operator" type="button">xʸ</button>
-              <button data-operator="+" class="operator" type="button">+</button>
-
-              <button data-percent class="utility" type="button">%</button>
-              <button data-btw-plus class="utility" type="button">+21% btw</button>
-              <button data-btw-minus class="utility" type="button">-21% btw</button>
-              <button data-equals class="equals" type="button">=</button>
-            </div>
-          </section>
-
-          <aside class="history-panel">
-            <h2>Geschiedenis</h2>
-            <ul id="history-list"></ul>
-          </aside>
-        </div>
+        <label class="count-picker" for="dice-count">
+          Aantal
+          <input id="dice-count" type="number" min="1" max="20" value="1" inputmode="numeric" />
+        </label>
       </section>
+
+      <section class="dice-stage" aria-live="polite">
+        <div class="dice" id="dice" aria-label="Laatste dobbelsteenworp">-</div>
+      </section>
+
+      <p id="result" class="result">Resultaat: -</p>
+      <p id="details" class="details">1d4 klaar om te rollen</p>
+
+      <div class="actions">
+        <button id="roll-btn" type="button">Rol</button>
+        <button id="motion-btn" type="button" class="secondary">Activeer sensoren</button>
+        <button id="reset-btn" type="button" class="danger">Herstel alles</button>
+      </div>
+
+      <p id="status" class="status">Sensoren staan uit.</p>
+      <small class="hint">Tip: Op iPhone eerst op <strong>Activeer sensoren</strong> drukken.</small>
     </main>
   </body>
 </html>
